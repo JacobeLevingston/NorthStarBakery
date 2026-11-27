@@ -1,0 +1,443 @@
+/* ==========================================================
+   North Star Bakery - Touchstone 3 stylesheet
+   Mobile-first: base styles are for small screens, and the
+   media queries at the bottom enlarge the layout.
+   ========================================================== */
+
+/* ---------- Design tokens (4 colors, 2 font families) ---------- */
+:root {
+  --crust:   #684637;  /* deep brown from the logo: headings, nav, buttons, footer */
+  --caramel: #c19e84;  /* light tan from the logo: borders and hover fills only */
+  --cream:   #fbf6ef;  /* page background */
+  --ink:     #2b1d16;  /* body text */
+
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --radius: 12px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+img,
+video,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--crust);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--caramel);
+}
+
+:focus-visible {
+  outline: 3px solid var(--crust);
+  outline-offset: 3px;
+}
+
+/* ---------- Headings (visual hierarchy) ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin: 0 0 var(--space-m);
+}
+
+h1 {
+  color: var(--crust);
+  font-size: 1.75rem;
+}
+
+h2 {
+  color: var(--crust);
+  font-size: 1.5rem;
+  padding-bottom: var(--space-s);
+  border-bottom: 3px solid var(--caramel);
+}
+
+h3 {
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 var(--space-m);
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-l) var(--space-m);
+  text-align: center;
+  background: var(--cream);
+  border-bottom: 4px solid var(--crust);
+}
+
+header h1 {
+  margin: 0;
+}
+
+/* The logo PNG has a white background; multiply blends it into the cream. */
+header img {
+  width: 110px;
+  mix-blend-mode: multiply;
+}
+
+nav {
+  width: 100%;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  min-height: 44px;                 /* comfortable tap target */
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--caramel);
+  border-radius: 999px;
+  color: var(--crust);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--caramel);
+  color: var(--ink);
+}
+
+nav a[aria-current="page"] {
+  background: var(--crust);
+  border-color: var(--crust);
+  color: var(--cream);
+}
+
+/* ---------- Main content: one column on small screens ---------- */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+}
+
+main > section {
+  padding: var(--space-l);
+  border: 2px solid var(--caramel);
+  border-radius: var(--radius);
+}
+
+main > section img,
+main > section video {
+  border-radius: 8px;
+}
+
+main > section picture,
+main > section > img,
+main > section > video,
+main > section > audio {
+  margin-bottom: var(--space-m);
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: var(--space-s);
+}
+
+/* Call-to-action band ("Ready to Order?") */
+.cta {
+  background: var(--crust);
+  border-color: var(--crust);
+  color: var(--cream);
+}
+
+.cta h2 {
+  color: var(--cream);
+  border-bottom-color: var(--caramel);
+}
+
+.cta a {
+  color: var(--cream);
+}
+
+.cta a:hover {
+  text-decoration-color: var(--caramel);
+}
+
+.cta :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* ---------- Media ---------- */
+video,
+audio {
+  width: 100%;
+}
+
+figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin: 0;
+}
+
+figure img {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-style: italic;
+}
+
+/* ---------- Product cards ---------- */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.cards > article {
+  margin: 0;
+  padding: var(--space-m);
+  border-left: 5px solid var(--caramel);
+  background: rgba(193, 158, 132, 0.14);
+  border-radius: 8px;
+}
+
+article img {
+  margin-bottom: var(--space-m);
+}
+
+/* ---------- Contact form ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+fieldset {
+  margin: 0;
+  padding: var(--space-m) var(--space-l) var(--space-s);
+  border: 2px solid var(--caramel);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 var(--space-s);
+  color: var(--crust);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+form br {
+  display: none;                    /* labels sit above fields via display:block */
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--crust);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  min-height: 48px;
+  padding: 0.75rem 2rem;
+  border: 2px solid var(--crust);
+  border-radius: 999px;
+  background: var(--crust);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--caramel);
+  border-color: var(--caramel);
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-l) var(--space-m);
+  background: var(--crust);
+  color: var(--cream);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--cream);
+}
+
+footer a:hover {
+  text-decoration-color: var(--caramel);
+}
+
+footer :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* ==========================================================
+   Larger screens (tablet and up)
+   ========================================================== */
+@media (min-width: 48em) {   /* 768px */
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.75rem; }
+
+  /* Header: logo and title on one row, navigation bar underneath */
+  header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    text-align: left;
+    gap: var(--space-m) var(--space-l);
+    padding: var(--space-l) var(--space-xl) 0;
+  }
+
+  header img { width: 120px; }
+  header h1 { flex: 1; }
+
+  nav {
+    padding: var(--space-m) 0;
+    border-top: 2px solid var(--caramel);
+  }
+
+  nav ul { justify-content: flex-start; }
+
+  /* Main: sections flow into two columns; .wide sections span the row */
+  main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-xl) var(--space-l);
+    padding: var(--space-xl);
+  }
+
+  main > section {
+    flex: 1 1 calc(50% - var(--space-l));
+    padding: var(--space-xl);
+  }
+
+  main > section.wide {
+    flex-basis: 100%;
+  }
+
+  /* Product cards sit side by side */
+  .cards {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .cards > article { flex: 1 1 0; }
+
+  /* Signature loaf: image beside caption */
+  figure {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  figure img {
+    flex: 0 0 40%;
+    width: 40%;
+    margin: 0;
+  }
+
+  figcaption { font-size: 1.25rem; }
+
+  /* Form: the two fieldsets share a row */
+  form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  fieldset { flex: 1 1 calc(50% - var(--space-m)); }
+  form > p { flex-basis: 100%; margin: 0; }
+
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-l) var(--space-xl);
+    text-align: left;
+  }
+}
+
+/* Honor visitors who prefer less motion / keep things calm */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
