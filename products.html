@@ -6,6 +6,7 @@
   <meta name="description" content="Browse North Star Bakery's breads, pastries, and cakes, with descriptions and pricing ranges.">
   <title>North Star Bakery | Products</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header>
@@ -28,6 +29,7 @@
         <img src="media/bakery-signature-loaf.png" alt="Our Signature Loaf, a golden round loaf with a crisp, crackled crust">
         <figcaption>Signature Loaf: our slow-fermented, hand-shaped bread, baked fresh every morning.</figcaption>
       </figure>
+      <button type="button" class="fav-btn" data-product-id="signature-loaf" aria-pressed="false">+ Add to pre-order list</button>
     </section>
 
     <section class="wide">
@@ -39,20 +41,33 @@
         <img src="media/bakery-bread.png" alt="A selection of freshly baked breads cooling on a rack">
         <p>Hearty sourdough, rustic country loaves, and soft sandwich breads baked in small batches each day.</p>
         <p>Pricing range: $6 to $12 per loaf</p>
+        <button type="button" class="fav-btn" data-product-id="breads" aria-pressed="false">+ Add to pre-order list</button>
       </article>
 
       <article>
         <h3>Pastries</h3>
         <p>Flaky croissants, fruit danishes, and sweet morning rolls, perfect with coffee on the way to work.</p>
         <p>Pricing range: $3 to $6 each</p>
+        <button type="button" class="fav-btn" data-product-id="pastries" aria-pressed="false">+ Add to pre-order list</button>
       </article>
 
       <article>
         <h3>Cakes</h3>
         <p>Celebration cakes and custom orders for birthdays, showers, and family events. Pre-orders are recommended.</p>
         <p>Pricing range: $30 to $80, depending on size and design</p>
+        <button type="button" class="fav-btn" data-product-id="cakes" aria-pressed="false">+ Add to pre-order list</button>
       </article>
       </div>
+    </section>
+
+    <section class="wide" id="preorder-list">
+      <h2>Your Pre-Order List</h2>
+      <p id="list-status" aria-live="polite">Your list is empty. Use the buttons above to add items.</p>
+      <ul id="list-items"></ul>
+      <p class="list-actions">
+        <a class="button-link" href="contact.html" id="list-continue" hidden>Continue to pre-order form</a>
+        <button type="button" id="list-clear" hidden>Clear list</button>
+      </p>
     </section>
 
     <section class="wide cta">

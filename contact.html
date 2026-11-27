@@ -6,6 +6,7 @@
   <meta name="description" content="Send North Star Bakery a pre-order request or question, and find our location and hours.">
   <title>North Star Bakery | Contact</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header>
@@ -26,18 +27,23 @@
       <h2>Inquiry and Pre-Order Request</h2>
       <p>Fill out the form below to place a pre-order or ask a question. Fields marked as required must be completed.</p>
 
-      <form action="#" method="post">
+      <p id="list-note" class="note" hidden></p>
+      <div id="form-success" class="success" role="status" tabindex="-1" hidden></div>
+
+      <form action="#" method="post" id="request-form" novalidate>
         <fieldset>
           <legend>Your Information</legend>
 
           <p>
             <label for="name">Name</label><br>
-            <input type="text" id="name" name="name" required minlength="2" maxlength="60" autocomplete="name">
+            <input type="text" id="name" aria-describedby="name-error" name="name" required minlength="2" maxlength="60" autocomplete="name">
+            <span class="error" id="name-error" aria-live="polite"></span>
           </p>
 
           <p>
             <label for="email">Email</label><br>
-            <input type="email" id="email" name="email" required autocomplete="email">
+            <input type="email" id="email" aria-describedby="email-error" name="email" required autocomplete="email">
+            <span class="error" id="email-error" aria-live="polite"></span>
           </p>
         </fieldset>
 
@@ -46,26 +52,32 @@
 
           <p>
             <label for="pickup-date">Pickup date</label><br>
-            <input type="date" id="pickup-date" name="pickup-date" required>
+            <input type="date" id="pickup-date" aria-describedby="pickup-date-error" name="pickup-date" required>
+            <span class="error" id="pickup-date-error" aria-live="polite"></span>
           </p>
 
           <p>
             <label for="request-type">Request type</label><br>
-            <select id="request-type" name="request-type" required>
+            <select id="request-type" aria-describedby="request-type-error" name="request-type" required>
               <option value="">Select a request type</option>
               <option value="pre-order">Pre-order</option>
               <option value="general-question">General question</option>
             </select>
+            <span class="error" id="request-type-error" aria-live="polite"></span>
           </p>
 
           <p>
             <label for="item-details">Item details</label><br>
-            <textarea id="item-details" name="item-details" rows="5" cols="40" required minlength="10" maxlength="500" placeholder="Example: 2 Signature Loaves and a dozen croissants"></textarea>
+            <textarea id="item-details" aria-describedby="item-details-error" name="item-details" rows="5" cols="40" required minlength="10" maxlength="500" placeholder="Example: 2 Signature Loaves and a dozen croissants"></textarea>
+            <small class="counter" id="item-details-count">0 / 500</small>
+            <span class="error" id="item-details-error" aria-live="polite"></span>
           </p>
 
           <p>
             <label for="allergy-notes">Allergy notes (if applicable)</label><br>
-            <textarea id="allergy-notes" name="allergy-notes" rows="3" cols="40" maxlength="300"></textarea>
+            <textarea id="allergy-notes" aria-describedby="allergy-notes-error" name="allergy-notes" rows="3" cols="40" maxlength="300"></textarea>
+            <small class="counter" id="allergy-notes-count">0 / 300</small>
+            <span class="error" id="allergy-notes-error" aria-live="polite"></span>
           </p>
         </fieldset>
 

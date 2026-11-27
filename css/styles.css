@@ -352,6 +352,140 @@ footer :focus-visible {
   outline-color: var(--cream);
 }
 
+
+/* ==========================================================
+   Touchstone 4: interactive pieces (pre-order list + form feedback)
+   ========================================================== */
+
+/* "Add to pre-order list" buttons */
+.fav-btn,
+.remove-btn,
+#list-clear {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--crust);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--crust);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fav-btn[aria-pressed="true"] {
+  background: var(--crust);
+  color: var(--cream);
+}
+
+.fav-btn:hover,
+.remove-btn:hover,
+#list-clear:hover {
+  background: var(--caramel);
+  border-color: var(--caramel);
+  color: var(--ink);
+}
+
+main > section > .fav-btn { margin-top: var(--space-m); }
+
+.cards > article {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards .fav-btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Saved list */
+#list-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0 0 var(--space-m);
+  padding: 0;
+  list-style: none;
+}
+
+#list-items li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin: 0;
+  padding: var(--space-s) var(--space-m);
+  border-left: 5px solid var(--caramel);
+  border-radius: 8px;
+  background: rgba(193, 158, 132, 0.14);
+}
+
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin: 0;
+}
+
+.list-actions [hidden] { display: none; }
+
+.button-link {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  background: var(--crust);
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  background: var(--caramel);
+  color: var(--ink);
+}
+
+/* Form feedback (uses the same four colors; icon + bold text + thicker border,
+   so the message does not rely on color alone) */
+.error {
+  display: block;
+  min-height: 1.6em;               /* reserved space so messages don't shift the layout */
+  margin-top: 0.35rem;
+  color: var(--crust);
+  font-weight: 700;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-width: 4px;
+  border-style: dashed;
+  border-color: var(--ink);
+  background: rgba(193, 158, 132, 0.14);
+}
+
+.counter {
+  display: block;
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+.note,
+.success {
+  padding: var(--space-m);
+  border: 2px solid var(--crust);
+  border-left-width: 8px;
+  border-radius: 8px;
+  background: rgba(193, 158, 132, 0.14);
+}
+
+.success {
+  font-weight: 700;
+  color: var(--crust);
+}
+
+[hidden] { display: none !important; }
+
 /* ==========================================================
    Larger screens (tablet and up)
    ========================================================== */
