@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send North Star Bakery a pre-order request or question, and find our location and hours.">
+  <title>North Star Bakery | Contact</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <img src="media/bakery-logo.png" alt="North Star Bakery logo">
+    <h1>Contact North Star Bakery</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wide">
+      <h2>Inquiry and Pre-Order Request</h2>
+      <p>Fill out the form below to place a pre-order or ask a question. Fields marked as required must be completed.</p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Your Information</legend>
+
+          <p>
+            <label for="name">Name</label><br>
+            <input type="text" id="name" name="name" required minlength="2" maxlength="60" autocomplete="name">
+          </p>
+
+          <p>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Request Details</legend>
+
+          <p>
+            <label for="pickup-date">Pickup date</label><br>
+            <input type="date" id="pickup-date" name="pickup-date" required>
+          </p>
+
+          <p>
+            <label for="request-type">Request type</label><br>
+            <select id="request-type" name="request-type" required>
+              <option value="">Select a request type</option>
+              <option value="pre-order">Pre-order</option>
+              <option value="general-question">General question</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="item-details">Item details</label><br>
+            <textarea id="item-details" name="item-details" rows="5" cols="40" required minlength="10" maxlength="500" placeholder="Example: 2 Signature Loaves and a dozen croissants"></textarea>
+          </p>
+
+          <p>
+            <label for="allergy-notes">Allergy notes (if applicable)</label><br>
+            <textarea id="allergy-notes" name="allergy-notes" rows="3" cols="40" maxlength="300"></textarea>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Send Request</button>
+        </p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Location Information</h2>
+      <p>North Star Bakery<br>
+      123 Main Street<br>
+      College Station, TX</p>
+    </section>
+
+    <section>
+      <h2>Hours of Operation</h2>
+      <ul>
+        <li>Tuesday to Friday: 7:00 a.m. to 5:00 p.m.</li>
+        <li>Saturday and Sunday: 7:00 a.m. to 3:00 p.m.</li>
+        <li>Monday: Closed</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 North Star Bakery. All rights reserved.</p>
+    <p><a href="index.html">Back to Home</a></p>
+  </footer>
+</body>
+</html>
